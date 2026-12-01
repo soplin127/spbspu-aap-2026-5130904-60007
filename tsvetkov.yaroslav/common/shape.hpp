@@ -1,6 +1,6 @@
 #ifndef SHAPE_HPP
 #define SHAPE_HPP
-#include "base-types.hpp"
+#include <base-types.hpp>
 
 namespace tsvetkov
 {
@@ -12,6 +12,7 @@ namespace tsvetkov
     virtual void move(point_t point) = 0;
     virtual void move(double dx, double dy) = 0;
     virtual void scale(double factor) = 0;
+    virtual Shape* clone() const = 0;
     virtual ~Shape() = default;
   };
 }

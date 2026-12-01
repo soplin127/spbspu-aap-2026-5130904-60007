@@ -1,4 +1,4 @@
-#include "diamond.hpp"
+#include <diamond.hpp>
 
 namespace tsvetkov
 {
@@ -33,5 +33,10 @@ namespace tsvetkov
   {
     diagx_ *= factor;
     diagy_ *= factor;
+  }
+
+  Shape* Diamond::clone() const
+  {
+    return new Diamond(*this);
   }
 }

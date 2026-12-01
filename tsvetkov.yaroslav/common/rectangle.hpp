@@ -1,7 +1,7 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace tsvetkov
 {
@@ -14,6 +14,7 @@ namespace tsvetkov
     void move(point_t point) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
+    Shape* clone() const override;
   private:
     point_t center_;
     double width_;

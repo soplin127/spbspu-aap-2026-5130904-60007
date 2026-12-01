@@ -1,23 +1,25 @@
-#ifndef ELLIPSE_HPP
-#define ELLIPSE_HPP
+#ifndef DIAMOND_HPP
+#define DIAMOND_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace tsvetkov
 {
-  class Ellipse: public Shape
+  class Diamond: public Shape
   {
   public:
-    Ellipse(point_t center, double radx, double rady);
+    Diamond(point_t center, double diagx, double diagy);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t point) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
+    Shape* clone() const override;
   private:
     point_t center_;
-    double radx_;
-    double rady_;
+    double diagx_;
+    double diagy_;
   };
 }
+
 #endif
