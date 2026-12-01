@@ -1,6 +1,6 @@
-#include <ellipse.hpp>
-#include <diamond.hpp>
-#include <rectangle.hpp>
+#include "../common/ellipse.hpp"
+#include "../common/diamond.hpp"
+#include "../common/rectangle.hpp"
 
 #include <iostream>
 #include <algorithm>

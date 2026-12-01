@@ -1,4 +1,4 @@
-#include <diamond.hpp>
+#include "diamond.hpp"
 
 namespace tsvetkov
 {

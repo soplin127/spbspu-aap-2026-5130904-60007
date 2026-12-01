@@ -1,7 +1,7 @@
 #ifndef COMPOSITE_SHAPE_HPP
 #define COMPOSITE_SHAPE_HPP
 #include <cstddef>
-#include <shape.hpp>
+#include "../common/shape.hpp"
 
 namespace tsvetkov
 {
