@@ -3,8 +3,8 @@
 namespace sapozhkov
 {
   Rectangle::Rectangle(point_t lb, point_t rt):
-  rect_{rt.x - lb.x, rt.y - lb.y, {(lb.x + rt.x) / 2, (lb.y + rt.y) / 2}}
-{}
+    rect_{rt.x - lb.x, rt.y - lb.y, {(lb.x + rt.x) / 2, (lb.y + rt.y) / 2}}
+  {}
 
   double Rectangle::getArea() const
   {

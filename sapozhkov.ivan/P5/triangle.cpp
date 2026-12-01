@@ -28,7 +28,7 @@ namespace sapozhkov
     const double maxY = std::max({a_.y, b_.y, c_.y});
     const double width = maxX - minX;
     const double height = maxY - minY;
-    return {width, height, point_t{(minX + maxX) / 2, (minY+maxY) / 2}};
+    return {width, height, point_t{(minX + maxX) / 2, (minY + maxY) / 2}};
   }
 
   void Triangle::move(double dx, double dy)
@@ -51,7 +51,7 @@ namespace sapozhkov
 
   void Triangle::scale(double k)
   {
-    point_t centr = center();
+    const point_t centr = center();
     a_.x = centr.x + (a_.x - centr.x) * k;
     a_.y = centr.y + (a_.y - centr.y) * k;
     b_.x = centr.x + (b_.x - centr.x) * k;

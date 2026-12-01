@@ -16,7 +16,7 @@ namespace sapozhkov
 
   rectangle_t Ellipse::getFrameRect() const
   {
-    return {rx_ + rx_, ry_+ ry_, center_};
+    return {rx_ + rx_, ry_ + ry_, center_};
   }
 
   void Ellipse::move(point_t p)

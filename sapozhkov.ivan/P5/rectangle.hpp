@@ -7,7 +7,7 @@ namespace sapozhkov
   class Rectangle: public Shape
   {
   public:
-    Rectangle(point_t leftBottom, point_t rightTop);
+    Rectangle(point_t lb, point_t rt);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t p) override;
