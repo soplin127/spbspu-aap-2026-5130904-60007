@@ -13,7 +13,7 @@ bool readMatrix(std::ifstream &file, std::size_t rows, std::size_t cols, const i
   {
     for (std::size_t j = 0; j < cols; j++)
     {
-      file >> *(const_cast< int *>(matrix + i * cols + j));
+      file >> *(const_cast< int * >(matrix + i * cols + j));
       if (!file)
       {
         return false;
