@@ -13,7 +13,7 @@ bool readMatrix(std::ifstream &file, std::size_t rows, std::size_t cols, const i
   {
     for (std::size_t j = 0; j < cols; j++)
     {
-      file >> *(const_cast<int *>(matrix + i * cols + j));
+      file >> *(const_cast< int *>(matrix + i * cols + j));
       if (!file)
       {
         return false;
@@ -39,9 +39,9 @@ void smoothMatrix(const int *matrix, std::size_t rows, std::size_t cols, double 
             continue;
           }
 
-          const int ni = static_cast<int>(i) + di;
-          const int nj = static_cast<int>(j) + dj;
-          if (ni >= 0 && ni < static_cast<int>(rows) && nj >= 0 && nj < static_cast<int>(cols))
+          const int ni = static_cast< int >(i) + di;
+          const int nj = static_cast< int >(j) + dj;
+          if (ni >= 0 && ni < static_cast< int >(rows) && nj >= 0 && nj < static_cast< int >(cols))
           {
             sum += matrix[ni * cols + nj];
             count++;
