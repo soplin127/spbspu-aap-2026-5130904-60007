@@ -36,4 +36,9 @@ namespace tsvetkov
     radx_ *= factor;
     rady_ *= factor;
   }
+
+  Shape* Ellipse::clone() const
+  {
+    return new Ellipse(*this);
+  }
 }
