@@ -37,19 +37,19 @@ namespace sopin
       throw std::logic_error("No shapes");
     }
     const rectangle_t first = shapes[0]->getFrameRect();
-    double minX = first.pos.x - first.width / 2;
-    double maxX = first.pos.x + first.width / 2;
-    double minY = first.pos.y - first.height / 2;
-    double maxY = first.pos.y + first.height / 2;
+    double min_x = first.pos.x - first.width / 2;
+    double max_x = first.pos.x + first.width / 2;
+    double min_y = first.pos.y - first.height / 2;
+    double max_y = first.pos.y + first.height / 2;
     for (std::size_t i = 1; i < count; ++i)
     {
       const rectangle_t frame = shapes[i]->getFrameRect();
-      minX = std::min(minX, frame.pos.x - frame.width / 2);
-      maxX = std::max(maxX, frame.pos.x + frame.width / 2);
-      minY = std::min(minY, frame.pos.y - frame.height / 2);
-      maxY = std::max(maxY, frame.pos.y + frame.height / 2);
+      min_x = std::min(min_x, frame.pos.x - frame.width / 2);
+      max_x = std::max(max_x, frame.pos.x + frame.width / 2);
+      min_y = std::min(min_y, frame.pos.y - frame.height / 2);
+      max_y = std::max(max_y, frame.pos.y + frame.height / 2);
     }
-    return {maxX - minX, maxY - minY, {(minX + maxX) / 2, (minY + maxY) / 2}};
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2, (min_y + max_y) / 2}};
   }
 
   void printFrame(std::ostream& out, const rectangle_t& frame)
@@ -60,14 +60,14 @@ namespace sopin
 
   void printShapes(std::ostream& out, const Shape* const* shapes, std::size_t count)
   {
-    double totalArea = 0.0;
+    double total_area = 0.0;
     for (std::size_t i = 0; i < count; ++i)
     {
-      totalArea += shapes[i]->getArea();
+      total_area += shapes[i]->getArea();
       out << "Shape " << i + 1 << ": area " << shapes[i]->getArea() << ", ";
       printFrame(out, shapes[i]->getFrameRect());
     }
-    out << "Total area: " << totalArea << "\n";
+    out << "Total area: " << total_area << "\n";
     out << "Total ";
     printFrame(out, getTotalFrame(shapes, count));
   }

@@ -8,7 +8,7 @@ namespace sopin
   class Rectangle: public Shape
   {
   public:
-    Rectangle(const point_t& lowerLeft, const point_t& upperRight);
+    Rectangle(const point_t& lower_left, const point_t& upper_right);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& pos) override;

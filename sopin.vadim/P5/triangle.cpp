@@ -30,11 +30,11 @@ double sopin::Triangle::getArea() const
 
 sopin::rectangle_t sopin::Triangle::getFrameRect() const
 {
-  const double minX = std::min({a_.x, b_.x, c_.x});
-  const double maxX = std::max({a_.x, b_.x, c_.x});
-  const double minY = std::min({a_.y, b_.y, c_.y});
-  const double maxY = std::max({a_.y, b_.y, c_.y});
-  return {maxX - minX, maxY - minY, {(minX + maxX) / 2, (minY + maxY) / 2}};
+  const double min_x = std::min({a_.x, b_.x, c_.x});
+  const double max_x = std::max({a_.x, b_.x, c_.x});
+  const double min_y = std::min({a_.y, b_.y, c_.y});
+  const double max_y = std::max({a_.y, b_.y, c_.y});
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2, (min_y + max_y) / 2}};
 }
 
 void sopin::Triangle::move(const point_t& pos)
