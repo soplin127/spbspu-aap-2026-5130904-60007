@@ -2,7 +2,7 @@
 #include <stdexcept>
 #include "ring.hpp"
 #include "ellipse.hpp"
-#include "composite-shape.hpp"
+#include "composite_shape.hpp"
 
 namespace
 {
