@@ -3,12 +3,12 @@
 
 namespace volkova
 {
-  Ellipse::Ellipse(const point_t& center, double radiusX, double radiusY):
+  Ellipse::Ellipse(const point_t& center, double radius_x, double radius_y):
     center_(center),
-    radiusX_(radiusX),
-    radiusY_(radiusY)
+    radius_x_(radius_x),
+    radius_y_(radius_y)
   {
-    if (radiusX <= 0.0 || radiusY <= 0.0)
+    if (radius_x <= 0.0 || radius_y <= 0.0)
     {
       throw std::invalid_argument("Radii must be positive");
     }
@@ -17,12 +17,13 @@ namespace volkova
   double Ellipse::getArea() const
   {
     const double pi = 3.14159265358979323846;
-    return pi * radiusX_ * radiusY_;
+    return pi * radius_x_ * radius_y_;
   }
 
   rectangle_t Ellipse::getFrameRect() const
   {
-    return {radiusX_ * 2.0, radiusY_ * 2.0, center_};
+    const double diameter_factor = 2.0;
+    return {radius_x_ * diameter_factor, radius_y_ * diameter_factor, center_};
   }
 
   void Ellipse::move(const point_t& point)
@@ -42,12 +43,7 @@ namespace volkova
     {
       throw std::invalid_argument("Scale coefficient must be positive");
     }
-    radiusX_ *= coefficient;
-    radiusY_ *= coefficient;
-  }
-
-  Shape* Ellipse::clone() const
-  {
-    return new Ellipse(*this);
+    radius_x_ *= coefficient;
+    radius_y_ *= coefficient;
   }
 }
