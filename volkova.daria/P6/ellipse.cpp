@@ -22,7 +22,8 @@ namespace volkova
 
   rectangle_t Ellipse::getFrameRect() const
   {
-    return {radius_x_ * 2.0, radius_y_ * 2.0, center_};
+    const double diameter_factor = 2.0;
+    return {radius_x_ * diameter_factor, radius_y_ * diameter_factor, center_};
   }
 
   void Ellipse::move(const point_t& point)

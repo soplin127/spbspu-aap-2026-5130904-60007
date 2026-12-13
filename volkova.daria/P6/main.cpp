@@ -21,9 +21,13 @@ int main()
   {
     const volkova::point_t ring_center = {5.0, 5.0};
     const volkova::point_t ellipse_center = {-3.0, 2.0};
+    const double ring_outer = 3.0;
+    const double ring_inner = 1.5;
+    const double ellipse_rx = 2.0;
+    const double ellipse_ry = 1.0;
 
-    volkova::Ring ring(ring_center, 3.0, 1.5);
-    volkova::Ellipse ellipse(ellipse_center, 2.0, 1.0);
+    volkova::Ring ring(ring_center, ring_outer, ring_inner);
+    volkova::Ellipse ellipse(ellipse_center, ellipse_rx, ellipse_ry);
 
     volkova::CompositeShape composite;
     composite.append(&ring);

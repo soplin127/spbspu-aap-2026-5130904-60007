@@ -92,19 +92,21 @@ namespace volkova
       return {0.0, 0.0, {0.0, 0.0}};
     }
 
+    const double half = 2.0;
+
     rectangle_t frame = shapes_[0]->getFrameRect();
-    double min_x = frame.pos.x - frame.width / 2.0;
-    double max_x = frame.pos.x + frame.width / 2.0;
-    double min_y = frame.pos.y - frame.height / 2.0;
-    double max_y = frame.pos.y + frame.height / 2.0;
+    double min_x = frame.pos.x - frame.width / half;
+    double max_x = frame.pos.x + frame.width / half;
+    double min_y = frame.pos.y - frame.height / half;
+    double max_y = frame.pos.y + frame.height / half;
 
     for (std::size_t i = 1; i < size_; ++i)
     {
       frame = shapes_[i]->getFrameRect();
-      const double left = frame.pos.x - frame.width / 2.0;
-      const double right = frame.pos.x + frame.width / 2.0;
-      const double bottom = frame.pos.y - frame.height / 2.0;
-      const double top = frame.pos.y + frame.height / 2.0;
+      const double left = frame.pos.x - frame.width / half;
+      const double right = frame.pos.x + frame.width / half;
+      const double bottom = frame.pos.y - frame.height / half;
+      const double top = frame.pos.y + frame.height / half;
 
       if (left < min_x)
       {
@@ -127,8 +129,8 @@ namespace volkova
     rectangle_t result;
     result.width = max_x - min_x;
     result.height = max_y - min_y;
-    result.pos.x = min_x + result.width / 2.0;
-    result.pos.y = min_y + result.height / 2.0;
+    result.pos.x = min_x + result.width / half;
+    result.pos.y = min_y + result.height / half;
     return result;
   }
 
@@ -332,7 +334,7 @@ namespace volkova
   void CompositeShape::expand()
   {
     const std::size_t new_capacity = (capacity_ == 0) ? 2 : capacity_ * 2;
-    Shape** new_shapes = new Shape*[new_capacity];
+    Shape** const new_shapes = new Shape*[new_capacity];
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_shapes[i] = shapes_[i];

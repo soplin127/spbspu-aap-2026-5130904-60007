@@ -26,7 +26,8 @@ namespace volkova
 
   rectangle_t Ring::getFrameRect() const
   {
-    const double diameter = outer_radius_ * 2.0;
+    const double diameter_factor = 2.0;
+    const double diameter = outer_radius_ * diameter_factor;
     return {diameter, diameter, center_};
   }
 
