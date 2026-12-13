@@ -3,16 +3,16 @@
 
 namespace volkova
 {
-  Ring::Ring(const point_t& center, double outer_radius, double inner_radius):
+  Ring::Ring(const point_t& center, double outerRadius, double innerRadius):
     center_(center),
-    outer_radius_(outer_radius),
-    inner_radius_(inner_radius)
+    outerRadius_(outerRadius),
+    innerRadius_(innerRadius)
   {
-    if (outer_radius <= 0.0 || inner_radius <= 0.0)
+    if (outerRadius <= 0.0 || innerRadius <= 0.0)
     {
       throw std::invalid_argument("Radii must be positive");
     }
-    if (inner_radius >= outer_radius)
+    if (innerRadius >= outerRadius)
     {
       throw std::invalid_argument("Inner radius must be less than outer radius");
     }
@@ -21,12 +21,12 @@ namespace volkova
   double Ring::getArea() const
   {
     const double pi = 3.14159265358979323846;
-    return pi * (outer_radius_ * outer_radius_ - inner_radius_ * inner_radius_);
+    return pi * (outerRadius_ * outerRadius_ - innerRadius_ * innerRadius_);
   }
 
   rectangle_t Ring::getFrameRect() const
   {
-    const double diameter = outer_radius_ * 2.0;
+    const double diameter = outerRadius_ * 2.0;
     return {diameter, diameter, center_};
   }
 
@@ -47,7 +47,12 @@ namespace volkova
     {
       throw std::invalid_argument("Scale coefficient must be positive");
     }
-    outer_radius_ *= coefficient;
-    inner_radius_ *= coefficient;
+    outerRadius_ *= coefficient;
+    innerRadius_ *= coefficient;
+  }
+
+  Shape* Ring::clone() const
+  {
+    return new Ring(*this);
   }
 }

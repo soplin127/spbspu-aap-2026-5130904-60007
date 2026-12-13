@@ -4,14 +4,13 @@
 
 namespace volkova
 {
-  CompositeShape::CompositeShape() :
+  CompositeShape::CompositeShape():
     shapes_(nullptr),
     size_(0),
     capacity_(0)
-  {
-  }
+  {}
 
-  CompositeShape::CompositeShape(const CompositeShape& other) :
+  CompositeShape::CompositeShape(const CompositeShape& other):
     shapes_(nullptr),
     size_(0),
     capacity_(0)
@@ -36,7 +35,7 @@ namespace volkova
     }
   }
 
-  CompositeShape::CompositeShape(CompositeShape&& other) noexcept :
+  CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
     shapes_(other.shapes_),
     size_(other.size_),
     capacity_(other.capacity_)

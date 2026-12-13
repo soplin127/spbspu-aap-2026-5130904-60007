@@ -31,7 +31,7 @@ int main()
     printShapeInfo(composite);
     std::cout << "Total area: " << composite.getArea() << "\n\n";
 
-    for (size_t i = 0; i < composite.size(); ++i)
+    for (std::size_t i = 0; i < composite.size(); ++i)
     {
       std::cout << "Shape " << i + 1 << ":\n";
       printShapeInfo(composite.at(i));
@@ -55,7 +55,6 @@ int main()
     }
 
     volkova::point_t scalePoint = {scaleX, scaleY};
-
     composite.move(scalePoint);
     composite.scale(coefficient);
 
@@ -69,7 +68,7 @@ int main()
     printShapeInfo(composite);
     std::cout << "Total area: " << composite.getArea() << "\n\n";
 
-    for (size_t i = 0; i < composite.size(); ++i)
+    for (std::size_t i = 0; i < composite.size(); ++i)
     {
       std::cout << "Shape " << i + 1 << ":\n";
       printShapeInfo(composite.at(i));
