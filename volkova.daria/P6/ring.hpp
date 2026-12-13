@@ -8,7 +8,7 @@ namespace volkova
   class Ring: public Shape
   {
   public:
-    Ring(const point_t& center, double outerRadius, double innerRadius);
+    Ring(const point_t& center, double outer_radius, double inne_radius);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -19,8 +19,8 @@ namespace volkova
 
   private:
     point_t center_;
-    double outerRadius_;
-    double innerRadius_;
+    double outer_radius_;
+    double inner_radius_;
   };
 }
 

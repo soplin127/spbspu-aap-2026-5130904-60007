@@ -9,7 +9,7 @@ namespace
   void printShapeInfo(const volkova::Shape& shape)
   {
     std::cout << "Area: " << shape.getArea() << "\n";
-    volkova::rectangle_t frame = shape.getFrameRect();
+    const volkova::rectangle_t frame = shape.getFrameRect();
     std::cout << "Frame: width = " << frame.width << ", height = " << frame.height << ", center = (" << frame.pos.x
               << ", " << frame.pos.y << ")\n";
   }
@@ -19,8 +19,11 @@ int main()
 {
   try
   {
-    volkova::Ring ring({5.0, 5.0}, 3.0, 1.5);
-    volkova::Ellipse ellipse({-3.0, 2.0}, 2.0, 1.0);
+    const volkova::point_t ring_center = {5.0, 5.0};
+    const volkova::point_t ellipse_center = {-3.0, 2.0};
+
+    volkova::Ring ring(ring_center, 3.0, 1.5);
+    volkova::Ellipse ellipse(ellipse_center, 2.0, 1.0);
 
     volkova::CompositeShape composite;
     composite.append(&ring);
@@ -37,12 +40,12 @@ int main()
       printShapeInfo(composite.at(i));
     }
 
-    double scaleX = 0.0;
-    double scaleY = 0.0;
+    double scale_x = 0.0;
+    double scale_y = 0.0;
     double coefficient = 0.0;
 
     std::cout << "\nEnter scale point (x y) and coefficient: ";
-    if (!(std::cin >> scaleX >> scaleY >> coefficient))
+    if (!(std::cin >> scale_x >> scale_y >> coefficient))
     {
       std::cerr << "Invalid input\n";
       return 1;
@@ -54,13 +57,13 @@ int main()
       return 1;
     }
 
-    volkova::point_t scalePoint = {scaleX, scaleY};
-    composite.move(scalePoint);
+    const volkova::point_t scale_point = {scale_x, scale_y};
+    composite.move(scale_point);
     composite.scale(coefficient);
 
-    volkova::rectangle_t frame = composite.getFrameRect();
-    double dx = (frame.pos.x - scalePoint.x) * (1.0 - 1.0 / coefficient);
-    double dy = (frame.pos.y - scalePoint.y) * (1.0 - 1.0 / coefficient);
+    const volkova::rectangle_t frame = composite.getFrameRect();
+    const double dx = (frame.pos.x - scale_point.x) * (1.0 - 1.0 / coefficient);
+    const double dy = (frame.pos.y - scale_point.y) * (1.0 - 1.0 / coefficient);
     composite.move(-dx, -dy);
 
     std::cout << "\n=== After scaling ===\n";

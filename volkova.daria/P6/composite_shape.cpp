@@ -93,50 +93,50 @@ namespace volkova
     }
 
     rectangle_t frame = shapes_[0]->getFrameRect();
-    double minX = frame.pos.x - frame.width / 2.0;
-    double maxX = frame.pos.x + frame.width / 2.0;
-    double minY = frame.pos.y - frame.height / 2.0;
-    double maxY = frame.pos.y + frame.height / 2.0;
+    double min_x = frame.pos.x - frame.width / 2.0;
+    double max_x = frame.pos.x + frame.width / 2.0;
+    double min_y = frame.pos.y - frame.height / 2.0;
+    double max_y = frame.pos.y + frame.height / 2.0;
 
     for (std::size_t i = 1; i < size_; ++i)
     {
       frame = shapes_[i]->getFrameRect();
-      double left = frame.pos.x - frame.width / 2.0;
-      double right = frame.pos.x + frame.width / 2.0;
-      double bottom = frame.pos.y - frame.height / 2.0;
-      double top = frame.pos.y + frame.height / 2.0;
+      const double left = frame.pos.x - frame.width / 2.0;
+      const double right = frame.pos.x + frame.width / 2.0;
+      const double bottom = frame.pos.y - frame.height / 2.0;
+      const double top = frame.pos.y + frame.height / 2.0;
 
-      if (left < minX)
+      if (left < min_x)
       {
-        minX = left;
+        min_x = left;
       }
-      if (right > maxX)
+      if (right > max_x)
       {
-        maxX = right;
+        max_x = right;
       }
-      if (bottom < minY)
+      if (bottom < min_y)
       {
-        minY = bottom;
+        min_y = bottom;
       }
-      if (top > maxY)
+      if (top > max_y)
       {
-        maxY = top;
+        max_y = top;
       }
     }
 
     rectangle_t result;
-    result.width = maxX - minX;
-    result.height = maxY - minY;
-    result.pos.x = minX + result.width / 2.0;
-    result.pos.y = minY + result.height / 2.0;
+    result.width = max_x - min_x;
+    result.height = max_y - min_y;
+    result.pos.x = min_x + result.width / 2.0;
+    result.pos.y = min_y + result.height / 2.0;
     return result;
   }
 
   void CompositeShape::move(const point_t& point)
   {
-    rectangle_t frame = getFrameRect();
-    double dx = point.x - frame.pos.x;
-    double dy = point.y - frame.pos.y;
+    const rectangle_t frame = getFrameRect();
+    const double dx = point.x - frame.pos.x;
+    const double dy = point.y - frame.pos.y;
     move(dx, dy);
   }
 
@@ -155,16 +155,16 @@ namespace volkova
       throw std::invalid_argument("Scale coefficient must be positive");
     }
 
-    rectangle_t frame = getFrameRect();
-    point_t center = frame.pos;
+    const rectangle_t frame = getFrameRect();
+    const point_t center = frame.pos;
 
     for (std::size_t i = 0; i < size_; ++i)
     {
-      point_t shapeCenter = shapes_[i]->getFrameRect().pos;
+      const point_t shape_center = shapes_[i]->getFrameRect().pos;
       shapes_[i]->move(center);
       shapes_[i]->scale(coefficient);
-      double dx = (shapeCenter.x - center.x) * coefficient;
-      double dy = (shapeCenter.y - center.y) * coefficient;
+      const double dx = (shape_center.x - center.x) * coefficient;
+      const double dy = (shape_center.y - center.y) * coefficient;
       shapes_[i]->move(dx, dy);
     }
   }
@@ -331,15 +331,15 @@ namespace volkova
 
   void CompositeShape::expand()
   {
-    std::size_t newCapacity = (capacity_ == 0) ? 2 : capacity_ * 2;
-    Shape** newShapes = new Shape*[newCapacity];
+    const std::size_t new_capacity = (capacity_ == 0) ? 2 : capacity_ * 2;
+    Shape** new_shapes = new Shape*[new_capacity];
     for (std::size_t i = 0; i < size_; ++i)
     {
-      newShapes[i] = shapes_[i];
+      new_shapes[i] = shapes_[i];
     }
     delete[] shapes_;
-    shapes_ = newShapes;
-    capacity_ = newCapacity;
+    shapes_ = new_shapes;
+    capacity_ = new_capacity;
   }
 
   void CompositeShape::free()
