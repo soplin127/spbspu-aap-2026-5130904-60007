@@ -2,10 +2,10 @@
 #include <exception>
 #include <iostream>
 
-#include <rectangle.hpp>
-#include <ring.hpp>
-#include <shape-utils.hpp>
-#include <square.hpp>
+#include "../common/rectangle.hpp"
+#include "../common/ring.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/square.hpp"
 
 namespace
 {

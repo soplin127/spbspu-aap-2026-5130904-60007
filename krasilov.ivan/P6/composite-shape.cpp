@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <utility>
 
-#include <shape-utils.hpp>
+#include "../common/shape-utils.hpp"
 
 namespace
 {
@@ -43,8 +43,7 @@ CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
   data_(std::exchange(other.data_, nullptr)),
   size_(std::exchange(other.size_, 0)),
   cap_(std::exchange(other.cap_, 0))
-{
-}
+{}
 
 CompositeShape& CompositeShape::operator=(const CompositeShape& other)
 {

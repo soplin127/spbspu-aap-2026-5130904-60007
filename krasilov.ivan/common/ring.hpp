@@ -1,7 +1,7 @@
 #ifndef RING_HPP
 #define RING_HPP
 
-#include <shape.hpp>
+#include "shape.hpp"
 
 class Ring: public Shape
 {

@@ -2,15 +2,8 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include <shape.hpp>
+#include "../common/shape.hpp"
 
-// Contract:
-//   at, first, last, remove, dropFirst, dropLast and add (pos > size())
-//   throw std::out_of_range and leave the object unchanged.
-//   get does not check the index: index < size() is required.
-// Adding a shape copies it via clone().
-// Modifying methods give the strong exception guarantee.
-// An empty composite has zero area and a zero frame rectangle at (0, 0).
 class CompositeShape final: public Shape
 {
 public:

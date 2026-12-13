@@ -3,7 +3,7 @@
 
 #include <cstddef>
 
-#include <shape.hpp>
+#include "shape.hpp"
 
 void isoScale(Shape *shape, const point_t &p, double k);
 rectangle_t totalFrame(Shape *const *shapes, std::size_t n);
