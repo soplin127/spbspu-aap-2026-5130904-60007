@@ -14,40 +14,42 @@ namespace chinikov
     {
       return {0.0, 0.0, {0.0, 0.0}};
     }
-    rectangle_t first = shapes[0]->getFrameRect();
-    double minX = first.pos.x - first.width / 2.0;
-    double maxX = first.pos.x + first.width / 2.0;
-    double minY = first.pos.y - first.height / 2.0;
-    double maxY = first.pos.y + first.height / 2.0;
+    constexpr double half_divisor = 2.0;
+    const rectangle_t first = shapes[0]->getFrameRect();
+    double min_x = first.pos.x - first.width / half_divisor;
+    double max_x = first.pos.x + first.width / half_divisor;
+    double min_y = first.pos.y - first.height / half_divisor;
+    double max_y = first.pos.y + first.height / half_divisor;
 
     for (std::size_t i = 1; i < size; ++i)
     {
-      rectangle_t rect = shapes[i]->getFrameRect();
-      minX = std::min(minX, rect.pos.x - rect.width / 2.0);
-      maxX = std::max(maxX, rect.pos.x + rect.width / 2.0);
-      minY = std::min(minY, rect.pos.y - rect.height / 2.0);
-      maxY = std::max(maxY, rect.pos.y + rect.height / 2.0);
+      const rectangle_t rect = shapes[i]->getFrameRect();
+      min_x = std::min(min_x, rect.pos.x - rect.width / half_divisor);
+      max_x = std::max(max_x, rect.pos.x + rect.width / half_divisor);
+      min_y = std::min(min_y, rect.pos.y - rect.height / half_divisor);
+      max_y = std::max(max_y, rect.pos.y + rect.height / half_divisor);
     }
 
-    return {maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
+    const point_t center = {(min_x + max_x) / half_divisor, (min_y + max_y) / half_divisor};
+    return {max_x - min_x, max_y - min_y, center};
   }
 
   void printShapes(std::ostream& out, const Shape* const* shapes, std::size_t size)
   {
-    double totalArea = 0.0;
+    double total_area = 0.0;
     for (std::size_t i = 0; i < size; ++i)
     {
-      double area = shapes[i]->getArea();
-      totalArea += area;
-      rectangle_t frame = shapes[i]->getFrameRect();
+      const double area = shapes[i]->getArea();
+      total_area += area;
+      const rectangle_t frame = shapes[i]->getFrameRect();
       out << "Shape " << i + 1 << ": area = " << area;
       out << ", frame = (" << frame.width << ", " << frame.height;
       out << ", {" << frame.pos.x << ", " << frame.pos.y << "})\n";
     }
-    rectangle_t totalFrame = getTotalFrameRect(shapes, size);
-    out << "Total area: " << totalArea << "\n";
-    out << "Total frame: (" << totalFrame.width << ", " << totalFrame.height;
-    out << ", {" << totalFrame.pos.x << ", " << totalFrame.pos.y << "})\n";
+    const rectangle_t total_frame = getTotalFrameRect(shapes, size);
+    out << "Total area: " << total_area << "\n";
+    out << "Total frame: (" << total_frame.width << ", " << total_frame.height;
+    out << ", {" << total_frame.pos.x << ", " << total_frame.pos.y << "})\n";
   }
 
   void scaleShapes(Shape** shapes, std::size_t size, const point_t& center, double factor)
@@ -58,12 +60,12 @@ namespace chinikov
     }
     for (std::size_t i = 0; i < size; ++i)
     {
-      point_t oldFramePos = shapes[i]->getFrameRect().pos;
+      const point_t old_frame_pos = shapes[i]->getFrameRect().pos;
       shapes[i]->move(center);
-      point_t newFramePos = shapes[i]->getFrameRect().pos;
+      const point_t new_frame_pos = shapes[i]->getFrameRect().pos;
 
-      double dx = (oldFramePos.x - newFramePos.x) * factor;
-      double dy = (oldFramePos.y - newFramePos.y) * factor;
+      const double dx = (old_frame_pos.x - new_frame_pos.x) * factor;
+      const double dy = (old_frame_pos.y - new_frame_pos.y) * factor;
 
       shapes[i]->scale(factor);
       shapes[i]->move(dx, dy);
@@ -75,15 +77,24 @@ int main()
 {
   try
   {
-    chinikov::Rectangle rect({0.0, 0.0}, 5.0, 6.0);
-    chinikov::Triangle triang({0.0, 0.0}, {4.0, 6.0}, {10.0, 0.0});
-    chinikov::Ellipse ell(10.0, 5.0, {0.0, 0.0});
+    constexpr double rect_width = 5.0;
+    constexpr double rect_height = 6.0;
+    chinikov::Rectangle rect({0.0, 0.0}, rect_width, rect_height);
 
-    constexpr std::size_t shapeSize = 3;
-    chinikov::Shape* shapes[shapeSize] = {&rect, &triang, &ell};
+    constexpr double tri_bx = 4.0;
+    constexpr double tri_by = 6.0;
+    constexpr double tri_cx = 10.0;
+    chinikov::Triangle triang({0.0, 0.0}, {tri_bx, tri_by}, {tri_cx, 0.0});
+
+    constexpr double ell_rx = 10.0;
+    constexpr double ell_ry = 5.0;
+    chinikov::Ellipse ell(ell_rx, ell_ry, {0.0, 0.0});
+
+    constexpr std::size_t shape_size = 3;
+    chinikov::Shape* shapes[shape_size] = {&rect, &triang, &ell};
 
     std::cout << "Before scaling:\n";
-    chinikov::printShapes(std::cout, shapes, shapeSize);
+    chinikov::printShapes(std::cout, shapes, shape_size);
 
     double x = 0.0;
     double y = 0.0;
@@ -94,10 +105,10 @@ int main()
       return 1;
     }
 
-    chinikov::scaleShapes(shapes, shapeSize, {x, y}, factor);
+    chinikov::scaleShapes(shapes, shape_size, {x, y}, factor);
 
     std::cout << "After scaling:\n";
-    chinikov::printShapes(std::cout, shapes, shapeSize);
+    chinikov::printShapes(std::cout, shapes, shape_size);
   }
   catch (const std::exception& e)
   {
