@@ -1,80 +1,107 @@
 #include <cstddef>
+#include <exception>
 #include <iostream>
 #include <stdexcept>
 
-#include "../common/ellipse.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/triangle.hpp"
+#include <rectangle.hpp>
+#include <ring.hpp>
+#include <shape-utils.hpp>
+#include <square.hpp>
 #include "composite-shape.hpp"
 
-namespace {
+namespace
+{
+  const double zero{0.0};
 
-  void printFrame(const rectangle_t& r)
+  const double rect_width{4.0};
+  const double rect_height{2.0};
+  const point_t rect_center{zero, zero};
+
+  const double sq1_side{3.0};
+  const point_t sq1_center{5.0, 1.0};
+
+  const double sq2_side{2.0};
+  const point_t sq2_corner{-4.0, -3.0};
+
+  const double ring1_outer{3.0};
+  const double ring1_inner{1.0};
+  const point_t ring1_center{2.0, -5.0};
+
+  const double ring2_outer{2.0};
+  const double ring2_inner{1.5};
+  const point_t ring2_center{-6.0, 4.0};
+
+  void printFrame(const rectangle_t &r)
   {
-    std::cout << "width=" << r.width << " height=" << r.height << " center=(" << r.pos.x << ", " << r.pos.y << ")";
+    std::cout << "width=" << r.width << " height=" << r.height;
+    std::cout << " pos=(" << r.pos.x << ", " << r.pos.y << ")\n";
   }
 
-  void report(const char* const title, const char* const* const names, const CompositeShape& shapes)
+  void report(const CompositeShape &shapes)
   {
-    std::cout << "--- " << title << " ---\n";
-    for (std::size_t i = 0; i < shapes.size(); ++i) {
-      std::cout << names[i] << ": area=" << shapes.get(i).getArea() << ", frame: ";
+    for (std::size_t i{0}; i < shapes.size(); ++i)
+    {
+      std::cout << "Shape " << i + 1 << ": area = " << shapes.get(i).getArea() << ", frame: ";
       printFrame(shapes.get(i).getFrameRect());
-      std::cout << "\n";
     }
-    std::cout << "total area=" << shapes.getArea() << "\n";
-    std::cout << "total frame: ";
+    std::cout << "Total area = " << shapes.getArea() << "\n";
+    std::cout << "Total frame: ";
     printFrame(shapes.getFrameRect());
-    std::cout << "\n";
   }
 
-  void scaleAll(CompositeShape& shapes, const point_t& p, double k)
+  void scaleAll(CompositeShape &shapes, const point_t &p, double k)
   {
-    if (!(k > 0.0)) {
-      throw std::invalid_argument("scale coefficient must be positive");
+    if (k <= zero)
+    {
+      throw std::invalid_argument("scaleAll: scale factor must be positive");
     }
-    for (std::size_t i = 0; i < shapes.size(); ++i) {
-      scaleAbout(shapes.get(i), p, k);
+    for (std::size_t i{0}; i < shapes.size(); ++i)
+    {
+      isoScale(&shapes.get(i), p, k);
     }
   }
-
 }
 
 int main()
 {
-  const point_t RECT_POS = {0.0, 0.0};
-  const double RECT_WIDTH = 4.0;
-  const double RECT_HEIGHT = 2.0;
-  const point_t ELLIPSE_POS = {5.0, 1.0};
-  const double ELLIPSE_RX = 3.0;
-  const double ELLIPSE_RY = 1.5;
-  const point_t TRI_A = {-3.0, -2.0};
-  const point_t TRI_B = {-1.0, -2.0};
-  const point_t TRI_C = {-2.0, 3.0};
-
   CompositeShape shapes;
-  shapes.append(Rectangle(RECT_POS, RECT_WIDTH, RECT_HEIGHT));
-  shapes.append(Ellipse(ELLIPSE_POS, ELLIPSE_RX, ELLIPSE_RY));
-  shapes.append(Triangle(TRI_A, TRI_B, TRI_C));
-  const char* const names[] = {"Rectangle", "Ellipse", "Triangle"};
 
-  report("before scaling", names, shapes);
-
-  point_t p{};
-  double k = 0.0;
-  std::cout << "Enter the point (x y) and the scale coefficient: ";
-  if (!(std::cin >> p.x >> p.y >> k)) {
-    std::cerr << "error: invalid input, expected three numbers\n";
+  try
+  {
+    shapes.append(Rectangle(rect_width, rect_height, rect_center));
+    shapes.append(Square(sq1_side, sq1_center));
+    shapes.append(Square::fromCorner(sq2_side, sq2_corner));
+    shapes.append(Ring(ring1_outer, ring1_inner, ring1_center));
+    shapes.append(Ring(ring2_outer, ring2_inner, ring2_center));
+  }
+  catch (const std::exception &e)
+  {
+    std::cerr << "Cannot create shape: " << e.what() << "\n";
     return 1;
   }
 
-  try {
+  std::cout << "Before scaling:\n";
+  report(shapes);
+
+  point_t p{zero, zero};
+  double k{zero};
+  if (!(std::cin >> p.x >> p.y >> k))
+  {
+    std::cerr << "Unexpected input\n";
+    return 1;
+  }
+
+  try
+  {
     scaleAll(shapes, p, k);
-  } catch (const std::invalid_argument& e) {
-    std::cerr << "error: " << e.what() << "\n";
+  }
+  catch (const std::exception &e)
+  {
+    std::cerr << "Scaling failed: " << e.what() << "\n";
     return 1;
   }
 
-  report("after scaling", names, shapes);
+  std::cout << "After scaling:\n";
+  report(shapes);
   return 0;
 }

@@ -5,39 +5,31 @@
 #include <stdexcept>
 #include <utility>
 
-namespace {
+#include <shape-utils.hpp>
 
-  void requirePositive(double k)
-  {
-    if (!(k > 0.0)) {
-      throw std::invalid_argument("scale coefficient must be positive");
-    }
-  }
-
-}
-
-void scaleAbout(Shape& shape, const point_t& p, double k)
+namespace
 {
-  requirePositive(k);
-  const point_t c = shape.getFrameRect().pos;
-  shape.move(p);
-  shape.scale(k);
-  shape.move(k * (c.x - p.x), k * (c.y - p.y));
+  const double zero{0.0};
 }
 
 CompositeShape::CompositeShape(const CompositeShape& other):
   Shape(other)
 {
-  if (other.size_ == 0) {
+  if (other.size_ == 0)
+  {
     return;
   }
   data_ = new Shape*[other.size_];
   cap_ = other.size_;
-  try {
-    for (; size_ < other.size_; ++size_) {
+  try
+  {
+    for (; size_ < other.size_; ++size_)
+    {
       data_[size_] = other.data_[size_]->clone();
     }
-  } catch (...) {
+  }
+  catch (...)
+  {
     clear();
     delete[] data_;
     data_ = nullptr;
@@ -51,7 +43,8 @@ CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
   data_(std::exchange(other.data_, nullptr)),
   size_(std::exchange(other.size_, 0)),
   cap_(std::exchange(other.cap_, 0))
-{}
+{
+}
 
 CompositeShape& CompositeShape::operator=(const CompositeShape& other)
 {
@@ -62,7 +55,8 @@ CompositeShape& CompositeShape::operator=(const CompositeShape& other)
 
 CompositeShape& CompositeShape::operator=(CompositeShape&& other) noexcept
 {
-  if (this != &other) {
+  if (this != &other)
+  {
     clear();
     delete[] data_;
     data_ = std::exchange(other.data_, nullptr);
@@ -88,7 +82,8 @@ void CompositeShape::swap(CompositeShape& other) noexcept
 double CompositeShape::getArea() const
 {
   double s = 0.0;
-  for (std::size_t i = 0; i < size_; ++i) {
+  for (std::size_t i = 0; i < size_; ++i)
+  {
     s += data_[i]->getArea();
   }
   return s;
@@ -96,27 +91,7 @@ double CompositeShape::getArea() const
 
 rectangle_t CompositeShape::getFrameRect() const
 {
-  if (size_ == 0) {
-    return {0.0, 0.0, {0.0, 0.0}};
-  }
-  double left = 0, right = 0, bottom = 0, top = 0;
-  for (std::size_t i = 0; i < size_; ++i) {
-    const rectangle_t f = data_[i]->getFrameRect();
-    const double l = f.pos.x - f.width / 2, r = f.pos.x + f.width / 2;
-    const double b = f.pos.y - f.height / 2, t = f.pos.y + f.height / 2;
-    if (i == 0) {
-      left = l;
-      right = r;
-      bottom = b;
-      top = t;
-    } else {
-      left = std::min(left, l);
-      right = std::max(right, r);
-      bottom = std::min(bottom, b);
-      top = std::max(top, t);
-    }
-  }
-  return {right - left, top - bottom, {(left + right) / 2, (bottom + top) / 2}};
+  return totalFrame(data_, size_);
 }
 
 void CompositeShape::move(const point_t& p)
@@ -127,17 +102,22 @@ void CompositeShape::move(const point_t& p)
 
 void CompositeShape::move(double dx, double dy)
 {
-  for (std::size_t i = 0; i < size_; ++i) {
+  for (std::size_t i = 0; i < size_; ++i)
+  {
     data_[i]->move(dx, dy);
   }
 }
 
 void CompositeShape::scale(double k)
 {
-  requirePositive(k);
+  if (k <= zero)
+  {
+    throw std::invalid_argument("CompositeShape: scale factor must be positive");
+  }
   const point_t c = getFrameRect().pos;
-  for (std::size_t i = 0; i < size_; ++i) {
-    scaleAbout(*data_[i], c, k);
+  for (std::size_t i = 0; i < size_; ++i)
+  {
+    isoScale(data_[i], c, k);
   }
 }
 
@@ -148,11 +128,13 @@ CompositeShape* CompositeShape::clone() const
 
 void CompositeShape::add(std::size_t pos, const Shape& s)
 {
-  if (pos > size_) {
+  if (pos > size_)
+  {
     throw std::out_of_range("CompositeShape::add: bad position");
   }
   std::unique_ptr< Shape > copy(s.clone());
-  if (size_ == cap_) {
+  if (size_ == cap_)
+  {
     reserve(cap_ ? cap_ * 2 : 4);
   }
   std::copy_backward(data_ + pos, data_ + size_, data_ + size_ + 1);
@@ -171,14 +153,16 @@ void CompositeShape::append(const Shape& s)
 
 Shape& CompositeShape::at(std::size_t i)
 {
-  if (i >= size_) {
+  if (i >= size_)
+  {
     throw std::out_of_range("CompositeShape::at: index out of range");
   }
   return *data_[i];
 }
 const Shape& CompositeShape::at(std::size_t i) const
 {
-  if (i >= size_) {
+  if (i >= size_)
+  {
     throw std::out_of_range("CompositeShape::at: index out of range");
   }
   return *data_[i];
@@ -202,14 +186,16 @@ const Shape& CompositeShape::first() const
 }
 Shape& CompositeShape::last()
 {
-  if (empty()) {
+  if (empty())
+  {
     throw std::out_of_range("CompositeShape::last: empty");
   }
   return *data_[size_ - 1];
 }
 const Shape& CompositeShape::last() const
 {
-  if (empty()) {
+  if (empty())
+  {
     throw std::out_of_range("CompositeShape::last: empty");
   }
   return *data_[size_ - 1];
@@ -217,7 +203,8 @@ const Shape& CompositeShape::last() const
 
 void CompositeShape::remove(std::size_t i)
 {
-  if (i >= size_) {
+  if (i >= size_)
+  {
     throw std::out_of_range("CompositeShape::remove: index out of range");
   }
   delete data_[i];
@@ -232,7 +219,8 @@ void CompositeShape::dropFirst()
 
 void CompositeShape::dropLast()
 {
-  if (empty()) {
+  if (empty())
+  {
     throw std::out_of_range("CompositeShape::dropLast: empty");
   }
   remove(size_ - 1);
@@ -240,7 +228,8 @@ void CompositeShape::dropLast()
 
 void CompositeShape::clear() noexcept
 {
-  for (std::size_t i = 0; i < size_; ++i) {
+  for (std::size_t i = 0; i < size_; ++i)
+  {
     delete data_[i];
   }
   size_ = 0;
@@ -248,7 +237,8 @@ void CompositeShape::clear() noexcept
 
 void CompositeShape::reserve(std::size_t n)
 {
-  if (n <= cap_) {
+  if (n <= cap_)
+  {
     return;
   }
   Shape** const fresh = new Shape*[n];
@@ -260,7 +250,8 @@ void CompositeShape::reserve(std::size_t n)
 
 void CompositeShape::shrink()
 {
-  if (cap_ == size_) {
+  if (cap_ == size_)
+  {
     return;
   }
   Shape** const fresh = size_ ? new Shape*[size_] : nullptr;
