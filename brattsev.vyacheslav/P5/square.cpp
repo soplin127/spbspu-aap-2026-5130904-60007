@@ -1,5 +1,4 @@
 #include "square.hpp"
-
 #include <stdexcept>
 
 geom::Square::Square(double side, const point_t & pos) :
