@@ -5,7 +5,8 @@
 
 namespace geom
 {
-  class Square: public Shape {
+  class Square: public Shape
+  {
    public:
     Square(double side, const point_t & pos);
     Square(double side, double x, double y);
@@ -15,7 +16,6 @@ namespace geom
     void move(const point_t & pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
-
    private:
     double side_;
     point_t pos_;
