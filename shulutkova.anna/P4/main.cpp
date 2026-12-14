@@ -7,9 +7,9 @@ namespace shulutkova
 }
 int main()
 {
-  const size_t maxSize = 1024;
-  char inputStr[maxSize];
-  char resultStr[maxSize];
+  const size_t max_size = 1024;
+  char input_str[max_size];
+  char result_str[max_size];
   const char* const str_2 = "abc_ef";
   std::cin >> std::noskipws;
   char ch = 0;
@@ -17,9 +17,9 @@ int main()
   bool too_long = false;
   while (std::cin >> ch && ch != '\n')
   {
-    if (i < maxSize - 1)
+    if (i < max_size - 1)
     {
-      inputStr[i++] = ch;
+      input_str[i++] = ch;
     }
     else
     {
@@ -32,14 +32,14 @@ int main()
     std::cerr << "Too long." << '\n';
     return 1;
   }
-  inputStr[i] = '\0';
-  const int status = shulutkova::cmnSym(inputStr, str_2, resultStr, maxSize);
+  input_str[i] = '\0';
+  const int status = shulutkova::cmnSym(input_str, str_2, result_str, max_size);
   if (status != 0)
   {
     std::cerr << "Too short" << '\n';
     return 1;
   }
-  std::cout << resultStr << '\n';
+  std::cout << result_str << '\n';
   return 0;
 }
 namespace shulutkova
