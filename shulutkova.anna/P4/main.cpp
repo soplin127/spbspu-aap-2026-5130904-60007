@@ -83,6 +83,10 @@ namespace shulutkova
     {
       return 1;
     }
+    if (idx == 0)
+    {
+      return 1;
+    }
     dest[idx] = '\0';
     return 0;
   }
