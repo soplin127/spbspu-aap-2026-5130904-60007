@@ -8,7 +8,7 @@ namespace
   constexpr double TWO = 2.0;
 }
 
-geom::Circle::Circle(double radius, const point_t & pos) :
+geom::Circle::Circle(double radius, const point_t & pos):
   radius_(radius),
   pos_(pos)
 {
@@ -18,7 +18,7 @@ geom::Circle::Circle(double radius, const point_t & pos) :
   }
 }
 
-geom::Circle::Circle(double radius, double x, double y) :
+geom::Circle::Circle(double radius, double x, double y):
   radius_(radius),
   pos_({x, y})
 {
