@@ -3,7 +3,48 @@
 #include <cctype>
 namespace shulutkova
 {
-  int cmn_sym(const char* str1, const char* str2, char* dest, size_t num)
+  int cmnSym(const char* str1, const char* str2, char* dest, size_t num);
+}
+int main()
+{
+  const size_t maxSize = 1024;
+  char inputStr[maxSize];
+  char resultStr[maxSize];
+  const char* const str_2 = "abc_ef";
+  std::cin >> std::noskipws;
+  char ch = 0;
+  size_t i = 0;
+  bool too_long = false;
+  while (std::cin >> ch && ch != '\n')
+  {
+    if (i < maxSize - 1)
+    {
+      inputStr[i++] = ch;
+    }
+    else
+    {
+      too_long = true;
+      break;
+    }
+  }
+  if (too_long)
+  {
+    std::cerr << "Too long." << '\n';
+    return 1;
+  }
+  inputStr[i] = '\0';
+  const int status = shulutkova::cmnSym(inputStr, str_2, resultStr, maxSize);
+  if (status != 0)
+  {
+    std::cerr << "Too short" << '\n';
+    return 1;
+  }
+  std::cout << resultStr << '\n';
+  return 0;
+}
+namespace shulutkova
+{
+  int cmnSym(const char* str1, const char* str2, char* dest, size_t num)
   {
     size_t idx = 0;
     for (size_t i = 0; str1[i] != '\0'; ++i)
@@ -45,41 +86,4 @@ namespace shulutkova
     dest[idx] = '\0';
     return 0;
   }
-}
-int main()
-{
-  const size_t max_size = 1024;
-  char input_str[max_size];
-  char result_str[max_size];
-  const char* str_2 = "abc_ef";
-  std::cin >> std::noskipws;
-  char ch;
-  size_t i = 0;
-  bool too_long = false;
-  while (std::cin >> ch && ch != '\n')
-  {
-    if (i < max_size - 1)
-    {
-      input_str[i++] = ch;
-    }
-    else
-    {
-      too_long = true;
-      break;
-    }
-  }
-  if (too_long)
-  {
-    std::cerr << "Too long." << '\n';
-    return 1;
-  }
-  input_str[i] = '\0';
-  int status = shulutkova::cmn_sym(input_str, str_2, result_str, max_size);
-  if (status != 0)
-  {
-    std::cerr << "Too short" << '\n';
-    return 1;
-  }
-  std::cout << result_str << '\n';
-  return 0;
 }
