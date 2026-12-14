@@ -5,8 +5,7 @@
 
 namespace geom
 {
-  class Circle : public Shape
-  {
+  class Circle: public Shape {
    public:
     Circle(double radius, const point_t & pos);
     Circle(double radius, double x, double y);

@@ -9,6 +9,21 @@
 #include "shape.hpp"
 #include "square.hpp"
 
+namespace
+{
+  constexpr double TWO = 2.0;
+  constexpr double TWO_POINT_FIVE = 2.5;
+  constexpr double THREE = 3.0;
+  constexpr double FOUR = 4.0;
+  constexpr double FIVE = 5.0;
+  constexpr double SIX = 6.0;
+  constexpr double TEN = 10.0;
+  constexpr double NEG_FIVE = -5.0;
+  constexpr double NEG_THREE = -3.0;
+  constexpr double NEG_TWO = -2.0;
+  constexpr std::size_t SHAPE_COUNT = 6;
+}
+
 namespace geom
 {
   void scaleShapes(Shape * const * shapes, std::size_t count, const point_t & center, double factor);
@@ -52,24 +67,24 @@ geom::rectangle_t geom::getTotalFrameRect(const Shape * const * shapes, std::siz
   {
     return {0.0, 0.0, {0.0, 0.0}};
   }
-  rectangle_t first = shapes[0]->getFrameRect();
-  double min_x = first.pos.x - first.width / 2.0;
-  double max_x = first.pos.x + first.width / 2.0;
-  double min_y = first.pos.y - first.height / 2.0;
-  double max_y = first.pos.y + first.height / 2.0;
+  const rectangle_t first = shapes[0]->getFrameRect();
+  double min_x = first.pos.x - first.width / TWO;
+  double max_x = first.pos.x + first.width / TWO;
+  double min_y = first.pos.y - first.height / TWO;
+  double max_y = first.pos.y + first.height / TWO;
 
   for (std::size_t i = 1; i < count; ++i)
   {
     const rectangle_t rect = shapes[i]->getFrameRect();
-    min_x = std::min(min_x, rect.pos.x - rect.width / 2.0);
-    max_x = std::max(max_x, rect.pos.x + rect.width / 2.0);
-    min_y = std::min(min_y, rect.pos.y - rect.height / 2.0);
-    max_y = std::max(max_y, rect.pos.y + rect.height / 2.0);
+    min_x = std::min(min_x, rect.pos.x - rect.width / TWO);
+    max_x = std::max(max_x, rect.pos.x + rect.width / TWO);
+    min_y = std::min(min_y, rect.pos.y - rect.height / TWO);
+    max_y = std::max(max_y, rect.pos.y + rect.height / TWO);
   }
 
   const double width = max_x - min_x;
   const double height = max_y - min_y;
-  const point_t center = {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0};
+  const point_t center = {(min_x + max_x) / TWO, (min_y + max_y) / TWO};
   return {width, height, center};
 }
 
@@ -78,9 +93,10 @@ void geom::printShapesInfo(std::ostream & out, const Shape * const * shapes, std
   for (std::size_t i = 0; i < count; ++i)
   {
     const rectangle_t frame = shapes[i]->getFrameRect();
-    out << "Shape " << i << ": area = " << shapes[i]->getArea()
-        << ", frame = " << frame.width << "x" << frame.height
-        << " at (" << frame.pos.x << ", " << frame.pos.y << ")\n";
+    out << "Shape " << i;
+    out << ": area = " << shapes[i]->getArea();
+    out << ", frame = " << frame.width << "x" << frame.height;
+    out << " at (" << frame.pos.x << ", " << frame.pos.y << ")\n";
   }
 }
 
@@ -94,21 +110,21 @@ void geom::freeShapes(Shape * const * shapes, std::size_t count)
 
 int main()
 {
-  geom::Shape * shapes[4] = {nullptr, nullptr, nullptr, nullptr};
+  geom::Shape * shapes[SHAPE_COUNT] = {nullptr, nullptr, nullptr, nullptr, nullptr, nullptr};
   std::size_t count = 0;
 
   try
   {
-    shapes[count++] = new geom::Rectangle(10.0, 4.0, {0.0, 0.0});
-    shapes[count++] = new geom::Rectangle({-5.0, -2.0}, {5.0, 2.0});
-    shapes[count++] = new geom::Square(6.0, {2.0, 3.0});
-    shapes[count++] = new geom::Square(4.0, -3.0, 1.0);
-    shapes[count++] = new geom::Circle(5.0, {1.0, -1.0});
-    shapes[count++] = new geom::Circle(2.5, 4.0, 4.0);
+    shapes[count++] = new geom::Rectangle(TEN, FOUR, {0.0, 0.0});
+    shapes[count++] = new geom::Rectangle({NEG_FIVE, NEG_TWO}, {FIVE, TWO});
+    shapes[count++] = new geom::Square(SIX, {TWO, THREE});
+    shapes[count++] = new geom::Square(FOUR, NEG_THREE, 1.0);
+    shapes[count++] = new geom::Circle(FIVE, {1.0, -1.0});
+    shapes[count++] = new geom::Circle(TWO_POINT_FIVE, FOUR, FOUR);
   }
   catch (const std::exception & e)
   {
-    std::cerr << "Initialization error: " << e.what() << "\n";
+    std::cerr << "Init error: " << e.what() << "\n";
     geom::freeShapes(shapes, count);
     return 1;
   }
@@ -116,13 +132,13 @@ int main()
   std::cout << "Before scaling:\n";
   geom::printShapesInfo(std::cout, shapes, count);
   const geom::rectangle_t initial_frame = geom::getTotalFrameRect(shapes, count);
-  std::cout << "Total area: " << geom::getTotalArea(shapes, count)
-            << ", bounding box: " << initial_frame.width << "x" << initial_frame.height
-            << " at (" << initial_frame.pos.x << ", " << initial_frame.pos.y << ")\n";
+  std::cout << "Total area: " << geom::getTotalArea(shapes, count) << "\n";
+  std::cout << "Box: " << initial_frame.width << "x" << initial_frame.height << "\n";
+  std::cout << "Box pos: " << initial_frame.pos.x << ", " << initial_frame.pos.y << "\n";
 
   geom::point_t center{0.0, 0.0};
   double factor = 0.0;
-  std::cout << "Enter scaling center (x y) and factor: ";
+  std::cout << "Enter x y factor: ";
   if (!(std::cin >> center.x >> center.y >> factor))
   {
     std::cerr << "Error: invalid input parameters\n";
@@ -142,12 +158,4 @@ int main()
   }
 
   std::cout << "\nAfter scaling:\n";
-  geom::printShapesInfo(std::cout, shapes, count);
-  const geom::rectangle_t final_frame = geom::getTotalFrameRect(shapes, count);
-  std::cout << "Total area: " << geom::getTotalArea(shapes, count)
-            << ", bounding box: " << final_frame.width << "x" << final_frame.height
-            << " at (" << final_frame.pos.x << ", " << final_frame.pos.y << ")\n";
-
-  geom::freeShapes(shapes, count);
-  return 0;
-}
+  

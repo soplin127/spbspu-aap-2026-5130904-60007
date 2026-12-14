@@ -1,16 +1,16 @@
 #include "circle.hpp"
 
-#include <cmath>
 #include <stdexcept>
 
 namespace
 {
   constexpr double PI = 3.14159265358979323846;
+  constexpr double TWO = 2.0;
 }
 
-geom::Circle::Circle(double radius, const point_t & pos) :
-  radius_(radius),
-  pos_(pos)
+geom::Circle::Circle(double radius, const point_t & pos)
+  : radius_(radius),
+    pos_(pos)
 {
   if (radius <= 0.0)
   {
@@ -18,9 +18,9 @@ geom::Circle::Circle(double radius, const point_t & pos) :
   }
 }
 
-geom::Circle::Circle(double radius, double x, double y) :
-  radius_(radius),
-  pos_({x, y})
+geom::Circle::Circle(double radius, double x, double y)
+  : radius_(radius),
+    pos_({x, y})
 {
   if (radius <= 0.0)
   {
@@ -35,7 +35,8 @@ double geom::Circle::getArea() const
 
 geom::rectangle_t geom::Circle::getFrameRect() const
 {
-  return {2.0 * radius_, 2.0 * radius_, pos_};
+  const double diameter = TWO * radius_;
+  return {diameter, diameter, pos_};
 }
 
 void geom::Circle::move(const point_t & pos)
