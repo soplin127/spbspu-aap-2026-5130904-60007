@@ -2,8 +2,9 @@
 
 #include <stdexcept>
 
-geom::Square::Square(double side, const point_t & pos) :
-  side_(side), pos_(pos)
+geom::Square::Square(double side, const point_t & pos)
+    : side_(side),
+      pos_(pos)
 {
   if (side <= 0.0)
   {
@@ -11,8 +12,9 @@ geom::Square::Square(double side, const point_t & pos) :
   }
 }
 
-geom::Square::Square(double side, double x, double y) :
-  side_(side), pos_({x, y})
+geom::Square::Square(double side, double x, double y)
+    : side_(side),
+      pos_({x, y})
 {
   if (side <= 0.0)
   {
