@@ -3,7 +3,7 @@
 
 #include "shape.hpp"
 
-class Ring : public Shape {
+class Ring: public Shape {
 public:
   Ring(double outer_radius, double inner_radius, point_t position);
 
@@ -17,7 +17,7 @@ public:
 
   void scale(double factor) override;
 
-  Shape *clone() const override;
+  Shape* clone() const override;
 
 private:
   double outer_radius_;

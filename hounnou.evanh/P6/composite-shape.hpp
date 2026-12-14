@@ -9,37 +9,37 @@ class CompositeShape {
 public:
   CompositeShape();
 
-  CompositeShape(const CompositeShape &other);
+  CompositeShape(const CompositeShape& other);
 
-  CompositeShape(CompositeShape &&other) noexcept;
+  CompositeShape(CompositeShape&& other) noexcept;
 
   ~CompositeShape();
 
-  CompositeShape &operator=(const CompositeShape &other);
+  CompositeShape& operator=(const CompositeShape& other);
 
-  CompositeShape &operator=(CompositeShape &&other) noexcept;
+  CompositeShape& operator=(CompositeShape&& other) noexcept;
 
-  void preappend(const Shape &shape);
+  void preappend(const Shape& shape);
 
-  void append(const Shape &shape);
+  void append(const Shape& shape);
 
-  void add(const Shape &shape, std::size_t index);
+  void add(const Shape& shape, std::size_t index);
 
-  Shape &first();
+  Shape& first();
 
-  const Shape &first() const;
+  const Shape& first() const;
 
-  Shape &last();
+  Shape& last();
 
-  const Shape &last() const;
+  const Shape& last() const;
 
-  Shape &at(std::size_t index);
+  Shape& at(std::size_t index);
 
-  const Shape &at(std::size_t index) const;
+  const Shape& at(std::size_t index) const;
 
-  Shape &get(std::size_t index);
+  Shape& get(std::size_t index);
 
-  const Shape &get(std::size_t index) const;
+  const Shape& get(std::size_t index) const;
 
   void remove(std::size_t index);
 
@@ -54,7 +54,7 @@ public:
   bool empty() const noexcept;
 
 private:
-  Shape **shapes_;
+  Shape** shapes_;
   std::size_t size_;
 };
 

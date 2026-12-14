@@ -3,7 +3,7 @@
 
 #include "shape.hpp"
 
-class Rectangle : public Shape {
+class Rectangle: public Shape {
 public:
   Rectangle(double width, double height, point_t position);
 
@@ -17,7 +17,7 @@ public:
 
   void scale(double factor) override;
 
-  Shape *clone() const override;
+  Shape* clone() const override;
 
 private:
   double width_;
