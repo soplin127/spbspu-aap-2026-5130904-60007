@@ -8,10 +8,10 @@ namespace
   constexpr double TWO = 2.0;
 }
 
-geom::Rectangle::Rectangle(double width, double height, const point_t & pos)
-    : width_(width),
-      height_(height),
-      pos_(pos)
+geom::Rectangle::Rectangle(double width, double height, const point_t & pos) :
+  width_(width),
+  height_(height),
+  pos_(pos)
 {
   if (width <= 0.0 || height <= 0.0)
   {
@@ -19,10 +19,10 @@ geom::Rectangle::Rectangle(double width, double height, const point_t & pos)
   }
 }
 
-geom::Rectangle::Rectangle(const point_t & bottom_left, const point_t & top_right)
-    : width_(std::abs(top_right.x - bottom_left.x)),
-      height_(std::abs(top_right.y - bottom_left.y)),
-      pos_({(bottom_left.x + top_right.x) / TWO, (bottom_left.y + top_right.y) / TWO})
+geom::Rectangle::Rectangle(const point_t & bottom_left, const point_t & top_right) :
+  width_(std::abs(top_right.x - bottom_left.x)),
+  height_(std::abs(top_right.y - bottom_left.y)),
+  pos_({(bottom_left.x + top_right.x) / TWO, (bottom_left.y + top_right.y) / TWO})
 {
   if (width_ <= 0.0 || height_ <= 0.0)
   {

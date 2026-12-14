@@ -7,7 +7,7 @@ namespace geom
 {
   class Rectangle: public Shape
   {
-   public:
+  public:
     Rectangle(double width, double height, const point_t & pos);
     Rectangle(const point_t & bottom_left, const point_t & top_right);
 
@@ -16,8 +16,7 @@ namespace geom
     void move(const point_t & pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
-
-   private:
+  private:
     double width_;
     double height_;
     point_t pos_;

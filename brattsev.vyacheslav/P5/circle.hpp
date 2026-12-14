@@ -7,7 +7,7 @@ namespace geom
 {
   class Circle: public Shape
   {
-   public:
+  public:
     Circle(double radius, const point_t & pos);
     Circle(double radius, double x, double y);
 
@@ -16,8 +16,7 @@ namespace geom
     void move(const point_t & pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
-
-   private:
+  private:
     double radius_;
     point_t pos_;
   };
