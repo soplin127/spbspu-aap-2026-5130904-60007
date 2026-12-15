@@ -13,7 +13,9 @@ namespace
 geom::CompositeShape::CompositeShape():
   shapes_(nullptr),
   size_(0),
-  capacity_(0) {}
+  capacity_(0)
+{
+}
 
 geom::CompositeShape::CompositeShape(const CompositeShape& other):
   shapes_(nullptr),

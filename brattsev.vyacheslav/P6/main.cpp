@@ -1,6 +1,7 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
+#include <utility>
 
 #include "../common/base-types.hpp"
 #include "../common/circle.hpp"
@@ -86,7 +87,7 @@ int main()
   geom::printCompositeInfo(std::cout, composite);
 
   geom::CompositeShape copied(composite);
-  const geom::CompositeShape moved(static_cast<geom::CompositeShape&&>(copied));
+  const geom::CompositeShape moved(std::move(copied));
   std::cout << "Moved copy info:\n";
   geom::printCompositeInfo(std::cout, moved);
 
