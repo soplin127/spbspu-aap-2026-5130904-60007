@@ -1,8 +1,14 @@
+#include <algorithm>
+#include <cstddef>
+#include <iostream>
+#include <stdexcept>
+
 #include "../common/base-types.hpp"
 #include "../common/circle.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/shape.hpp"
 #include "../common/square.hpp"
+
 namespace
 {
   constexpr double TWO = 2.0;
