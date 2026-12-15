@@ -44,3 +44,8 @@ void chinikov::Ellipse::scale(double factor)
   radius_x_ *= factor;
   radius_y_ *= factor;
 }
+
+chinikov::Shape* chinikov::Ellipse::clone() const
+{
+  return new Ellipse(*this);
+}
