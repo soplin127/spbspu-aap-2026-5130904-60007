@@ -13,7 +13,8 @@ baskakov::Diamond::Diamond(double diag_x, double diag_y, const point_t& pos):
 
 double baskakov::Diamond::getArea() const
 {
-  return 0.5 * diag_x_ * diag_y_;
+  constexpr double half = 0.5;
+  return half * diag_x_ * diag_y_;
 }
 
 baskakov::rectangle_t baskakov::Diamond::getFrameRect() const
