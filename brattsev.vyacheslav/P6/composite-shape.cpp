@@ -13,11 +13,9 @@ namespace
 geom::CompositeShape::CompositeShape():
   shapes_(nullptr),
   size_(0),
-  capacity_(0)
-{
-}
+  capacity_(0) {}
 
-geom::CompositeShape::CompositeShape(const CompositeShape & other):
+geom::CompositeShape::CompositeShape(const CompositeShape& other):
   shapes_(nullptr),
   size_(0),
   capacity_(0)
@@ -29,7 +27,7 @@ geom::CompositeShape::CompositeShape(const CompositeShape & other):
   }
 }
 
-geom::CompositeShape::CompositeShape(CompositeShape && other) noexcept:
+geom::CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
   shapes_(other.shapes_),
   size_(other.size_),
   capacity_(other.capacity_)
@@ -39,7 +37,7 @@ geom::CompositeShape::CompositeShape(CompositeShape && other) noexcept:
   other.capacity_ = 0;
 }
 
-geom::CompositeShape & geom::CompositeShape::operator=(const CompositeShape & other)
+geom::CompositeShape& geom::CompositeShape::operator=(const CompositeShape& other)
 {
   if (this != &other)
   {
@@ -49,7 +47,7 @@ geom::CompositeShape & geom::CompositeShape::operator=(const CompositeShape & ot
   return *this;
 }
 
-geom::CompositeShape & geom::CompositeShape::operator=(CompositeShape && other) noexcept
+geom::CompositeShape& geom::CompositeShape::operator=(CompositeShape&& other) noexcept
 {
   if (this != &other)
   {
@@ -71,7 +69,7 @@ geom::CompositeShape::~CompositeShape()
   delete[] shapes_;
 }
 
-geom::Shape * geom::CompositeShape::clone() const
+geom::Shape* geom::CompositeShape::clone() const
 {
   return new CompositeShape(*this);
 }
@@ -113,7 +111,7 @@ geom::rectangle_t geom::CompositeShape::getFrameRect() const
   return {width, height, center};
 }
 
-void geom::CompositeShape::move(const point_t & pos)
+void geom::CompositeShape::move(const point_t& pos)
 {
   if (size_ == 0)
   {
@@ -154,17 +152,17 @@ void geom::CompositeShape::scale(double factor)
   }
 }
 
-void geom::CompositeShape::prepend(Shape * shape)
+void geom::CompositeShape::prepend(Shape* shape)
 {
   add(shape, 0);
 }
 
-void geom::CompositeShape::append(Shape * shape)
+void geom::CompositeShape::append(Shape* shape)
 {
   add(shape, size_);
 }
 
-void geom::CompositeShape::add(Shape * shape, std::size_t index)
+void geom::CompositeShape::add(Shape* shape, std::size_t index)
 {
   if (shape == nullptr)
   {
@@ -183,17 +181,17 @@ void geom::CompositeShape::add(Shape * shape, std::size_t index)
   ++size_;
 }
 
-geom::Shape * & geom::CompositeShape::first()
+geom::Shape*& geom::CompositeShape::first()
 {
   return at(0);
 }
 
-geom::Shape * const & geom::CompositeShape::first() const
+geom::Shape* const& geom::CompositeShape::first() const
 {
   return at(0);
 }
 
-geom::Shape * & geom::CompositeShape::last()
+geom::Shape*& geom::CompositeShape::last()
 {
   if (size_ == 0)
   {
@@ -202,7 +200,7 @@ geom::Shape * & geom::CompositeShape::last()
   return at(size_ - 1);
 }
 
-geom::Shape * const & geom::CompositeShape::last() const
+geom::Shape* const& geom::CompositeShape::last() const
 {
   if (size_ == 0)
   {
@@ -211,7 +209,7 @@ geom::Shape * const & geom::CompositeShape::last() const
   return at(size_ - 1);
 }
 
-geom::Shape * & geom::CompositeShape::at(std::size_t index)
+geom::Shape*& geom::CompositeShape::at(std::size_t index)
 {
   if (index >= size_)
   {
@@ -220,7 +218,7 @@ geom::Shape * & geom::CompositeShape::at(std::size_t index)
   return shapes_[index];
 }
 
-geom::Shape * const & geom::CompositeShape::at(std::size_t index) const
+geom::Shape* const& geom::CompositeShape::at(std::size_t index) const
 {
   if (index >= size_)
   {
@@ -229,12 +227,12 @@ geom::Shape * const & geom::CompositeShape::at(std::size_t index) const
   return shapes_[index];
 }
 
-geom::Shape * & geom::CompositeShape::get(std::size_t index)
+geom::Shape*& geom::CompositeShape::get(std::size_t index)
 {
   return at(index);
 }
 
-geom::Shape * const & geom::CompositeShape::get(std::size_t index) const
+geom::Shape* const& geom::CompositeShape::get(std::size_t index) const
 {
   return at(index);
 }
@@ -294,7 +292,7 @@ void geom::CompositeShape::reserve(std::size_t new_capacity)
   {
     return;
   }
-  Shape ** new_shapes = new Shape *[new_capacity];
+  Shape** const new_shapes = new Shape*[new_capacity];
   for (std::size_t i = 0; i < size_; ++i)
   {
     new_shapes[i] = shapes_[i];
@@ -317,7 +315,7 @@ void geom::CompositeShape::shrink()
     capacity_ = 0;
     return;
   }
-  Shape ** new_shapes = new Shape *[size_];
+  Shape** const new_shapes = new Shape*[size_];
   for (std::size_t i = 0; i < size_; ++i)
   {
     new_shapes[i] = shapes_[i];
@@ -338,8 +336,7 @@ void geom::CompositeShape::ensureCapacity(std::size_t needed)
   {
     return;
   }
-  std::size_t new_capacity =
-      capacity_ == 0 ? INITIAL_CAPACITY : capacity_ * CAPACITY_MULTIPLIER;
+  std::size_t new_capacity = capacity_ == 0 ? INITIAL_CAPACITY : capacity_ * CAPACITY_MULTIPLIER;
   while (new_capacity < needed)
   {
     new_capacity *= CAPACITY_MULTIPLIER;
@@ -347,7 +344,7 @@ void geom::CompositeShape::ensureCapacity(std::size_t needed)
   reserve(new_capacity);
 }
 
-void geom::CompositeShape::swap(CompositeShape & other) noexcept
+void geom::CompositeShape::swap(CompositeShape& other) noexcept
 {
   std::swap(shapes_, other.shapes_);
   std::swap(size_, other.size_);

@@ -27,11 +27,11 @@ namespace
 
 namespace geom
 {
-  void scaleShapes(CompositeShape & composite, const point_t & center, double factor);
-  void printCompositeInfo(std::ostream & out, const CompositeShape & composite);
+  void scaleShapes(CompositeShape& composite, const point_t& center, double factor);
+  void printCompositeInfo(std::ostream& out, const CompositeShape& composite);
 }
 
-void geom::scaleShapes(CompositeShape & composite, const point_t & center, double factor)
+void geom::scaleShapes(CompositeShape& composite, const point_t& center, double factor)
 {
   if (factor <= 0.0)
   {
@@ -39,7 +39,7 @@ void geom::scaleShapes(CompositeShape & composite, const point_t & center, doubl
   }
   for (std::size_t i = 0; i < composite.size(); ++i)
   {
-    Shape * shape = composite.at(i);
+    Shape* shape = composite.at(i);
     const point_t pos_before = shape->getFrameRect().pos;
     shape->move(center);
     const point_t pos_at_center = shape->getFrameRect().pos;
@@ -50,7 +50,7 @@ void geom::scaleShapes(CompositeShape & composite, const point_t & center, doubl
   }
 }
 
-void geom::printCompositeInfo(std::ostream & out, const CompositeShape & composite)
+void geom::printCompositeInfo(std::ostream& out, const CompositeShape& composite)
 {
   out << "Composite size: " << composite.size();
   out << ", capacity: " << composite.capacity();
@@ -76,7 +76,7 @@ int main()
     composite.append(new geom::Circle(FIVE, {1.0, NEG_ONE}));
     composite.add(new geom::Circle(TWO_POINT_FIVE, FOUR, FOUR), 2);
   }
-  catch (const std::exception & e)
+  catch (const std::exception& e)
   {
     std::cerr << "Init error: " << e.what() << "\n";
     return 1;
@@ -86,7 +86,7 @@ int main()
   geom::printCompositeInfo(std::cout, composite);
 
   geom::CompositeShape copied(composite);
-  geom::CompositeShape moved(static_cast<geom::CompositeShape &&>(copied));
+  const geom::CompositeShape moved(static_cast<geom::CompositeShape&&>(copied));
   std::cout << "Moved copy info:\n";
   geom::printCompositeInfo(std::cout, moved);
 
@@ -113,7 +113,7 @@ int main()
   {
     geom::scaleShapes(composite, center, factor);
   }
-  catch (const std::exception & e)
+  catch (const std::exception& e)
   {
     std::cerr << "Error: " << e.what() << "\n";
     return 1;
@@ -126,7 +126,7 @@ int main()
   {
     composite.scale(TWO);
   }
-  catch (const std::exception & e)
+  catch (const std::exception& e)
   {
     std::cerr << "Error: " << e.what() << "\n";
     return 1;
