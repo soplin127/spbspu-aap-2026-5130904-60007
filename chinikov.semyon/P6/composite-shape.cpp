@@ -116,11 +116,7 @@ const chinikov::Shape& chinikov::CompositeShape::first() const
 
 chinikov::Shape& chinikov::CompositeShape::last()
 {
-  if (empty())
-  {
-    throw std::out_of_range("CompositeShape is empty");
-  }
-  return *shapes_[size_ - 1];
+  return const_cast< Shape& >(static_cast< const CompositeShape& >(*this).last());
 }
 
 const chinikov::Shape& chinikov::CompositeShape::last() const
@@ -134,11 +130,7 @@ const chinikov::Shape& chinikov::CompositeShape::last() const
 
 chinikov::Shape& chinikov::CompositeShape::at(std::size_t index)
 {
-  if (index >= size_)
-  {
-    throw std::out_of_range("Index out of range");
-  }
-  return *shapes_[index];
+  return const_cast< Shape& >(static_cast< const CompositeShape& >(*this).at(index));
 }
 
 const chinikov::Shape& chinikov::CompositeShape::at(std::size_t index) const
@@ -152,7 +144,7 @@ const chinikov::Shape& chinikov::CompositeShape::at(std::size_t index) const
 
 chinikov::Shape& chinikov::CompositeShape::get(std::size_t index) noexcept
 {
-  return *shapes_[index];
+  return const_cast< Shape& >(static_cast< const CompositeShape& >(*this).get(index));
 }
 
 const chinikov::Shape& chinikov::CompositeShape::get(std::size_t index) const noexcept

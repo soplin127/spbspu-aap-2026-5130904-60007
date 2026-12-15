@@ -1,10 +1,10 @@
 #include <algorithm>
 #include <cstddef>
-#include <ellipse.hpp>
 #include <iostream>
-#include <rectangle.hpp>
 #include <stdexcept>
-#include <triangle.hpp>
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/triangle.hpp"
 
 namespace chinikov
 {
