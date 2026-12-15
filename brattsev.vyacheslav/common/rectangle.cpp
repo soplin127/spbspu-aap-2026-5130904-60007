@@ -30,6 +30,11 @@ geom::Rectangle::Rectangle(const point_t & bottom_left, const point_t & top_righ
   }
 }
 
+geom::Shape * geom::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+
 double geom::Rectangle::getArea() const
 {
   return width_ * height_;

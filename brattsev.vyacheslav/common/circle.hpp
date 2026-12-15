@@ -11,6 +11,7 @@ namespace geom
     Circle(double radius, const point_t & pos);
     Circle(double radius, double x, double y);
 
+    Shape * clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & pos) override;

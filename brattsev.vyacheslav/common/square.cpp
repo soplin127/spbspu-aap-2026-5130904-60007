@@ -22,6 +22,11 @@ geom::Square::Square(double side, double x, double y):
   }
 }
 
+geom::Shape * geom::Square::clone() const
+{
+  return new Square(*this);
+}
+
 double geom::Square::getArea() const
 {
   return side_ * side_;

@@ -11,6 +11,7 @@ namespace geom
     Square(double side, const point_t & pos);
     Square(double side, double x, double y);
 
+    Shape * clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & pos) override;

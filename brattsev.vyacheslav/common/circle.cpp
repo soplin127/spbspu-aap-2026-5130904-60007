@@ -28,6 +28,11 @@ geom::Circle::Circle(double radius, double x, double y):
   }
 }
 
+geom::Shape * geom::Circle::clone() const
+{
+  return new Circle(*this);
+}
+
 double geom::Circle::getArea() const
 {
   return PI * radius_ * radius_;
