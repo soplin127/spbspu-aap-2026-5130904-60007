@@ -65,3 +65,8 @@ void chinikov::Triangle::scale(double factor)
   c_.x = center.x + (c_.x - center.x) * factor;
   c_.y = center.y + (c_.y - center.y) * factor;
 }
+
+chinikov::Shape* chinikov::Triangle::clone() const
+{
+  return new Triangle(*this);
+}

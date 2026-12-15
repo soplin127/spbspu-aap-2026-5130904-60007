@@ -42,3 +42,8 @@ void chinikov::Rectangle::scale(double factor)
   width_ *= factor;
   height_ *= factor;
 }
+
+chinikov::Shape* chinikov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

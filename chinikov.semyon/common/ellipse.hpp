@@ -1,7 +1,7 @@
 #ifndef ELLIPSE_HPP
 #define ELLIPSE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace chinikov
 {
@@ -14,6 +14,7 @@ namespace chinikov
     void move(const point_t& pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
+    Shape* clone() const override;
 
   private:
     double radius_x_;
