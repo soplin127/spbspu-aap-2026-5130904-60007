@@ -110,7 +110,7 @@ void baskakov::CompositeShape::add(std::size_t index, const Shape& shape)
   if (index > size_) {
     throw std::out_of_range("Index out of range");
   }
-  Shape* copy = shape.clone();
+  Shape* const copy = shape.clone();
   try {
     add(index, copy);
   } catch (...) {
@@ -226,7 +226,7 @@ void baskakov::CompositeShape::reserve(std::size_t new_cap)
   if (new_cap <= capacity_) {
     return;
   }
-  Shape** new_shapes = new Shape*[new_cap];
+  Shape** const new_shapes = new Shape*[new_cap];
   for (std::size_t i = 0; i < size_; ++i) {
     new_shapes[i] = shapes_[i];
   }
@@ -246,7 +246,7 @@ void baskakov::CompositeShape::shrink()
     capacity_ = 0;
     return;
   }
-  Shape** new_shapes = new Shape*[size_];
+  Shape** const new_shapes = new Shape*[size_];
   for (std::size_t i = 0; i < size_; ++i) {
     new_shapes[i] = shapes_[i];
   }
