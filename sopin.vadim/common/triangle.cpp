@@ -1,4 +1,4 @@
-#include <triangle.hpp>
+#include "triangle.hpp"
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>

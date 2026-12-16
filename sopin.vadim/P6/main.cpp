@@ -1,10 +1,10 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include <ellipse.hpp>
-#include <rectangle.hpp>
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
 #include "shape-utils.hpp"
-#include <triangle.hpp>
+#include "../common/triangle.hpp"
 #include "composite-shape.hpp"
 
 namespace sopin

@@ -3,7 +3,7 @@
 
 #include <cstddef>
 #include <iosfwd>
-#include <shape.hpp>
+#include "../common/shape.hpp"
 
 namespace sopin
 {
