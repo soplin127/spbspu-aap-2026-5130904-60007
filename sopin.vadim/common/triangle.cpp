@@ -1,4 +1,4 @@
-#include "triangle.hpp"
+#include <triangle.hpp>
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
@@ -65,4 +65,9 @@ void sopin::Triangle::scale(double factor)
 sopin::point_t sopin::Triangle::getCenter() const
 {
   return {(a_.x + b_.x + c_.x) / 3, (a_.y + b_.y + c_.y) / 3};
+}
+
+sopin::Triangle* sopin::Triangle::clone() const
+{
+  return new Triangle(*this);
 }

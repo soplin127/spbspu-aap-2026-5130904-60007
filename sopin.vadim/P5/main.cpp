@@ -3,9 +3,9 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include "ellipse.hpp"
-#include "rectangle.hpp"
-#include "triangle.hpp"
+#include <ellipse.hpp>
+#include <rectangle.hpp>
+#include <triangle.hpp>
 
 namespace sopin
 {

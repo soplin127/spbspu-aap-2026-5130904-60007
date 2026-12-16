@@ -1,4 +1,4 @@
-#include "rectangle.hpp"
+#include <rectangle.hpp>
 #include <stdexcept>
 
 sopin::Rectangle::Rectangle(const point_t& lower_left, const point_t& upper_right):
@@ -41,4 +41,9 @@ void sopin::Rectangle::scale(double factor)
   }
   width_ *= factor;
   height_ *= factor;
+}
+
+sopin::Rectangle* sopin::Rectangle::clone() const
+{
+  return new Rectangle(*this);
 }

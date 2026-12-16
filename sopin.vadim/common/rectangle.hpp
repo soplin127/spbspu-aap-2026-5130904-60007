@@ -1,7 +1,7 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace sopin
 {
@@ -14,6 +14,7 @@ namespace sopin
     void move(const point_t& pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
+    Rectangle* clone() const override;
   private:
     double width_;
     double height_;
